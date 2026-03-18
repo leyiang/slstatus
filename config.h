@@ -68,8 +68,8 @@ static const char unknown_str[] = "n/a";
 
 static const struct arg args[] = {
 	/* function     format          argument */
-	{ datetime,     "%s",           "%F 周%a" },
-	{ datetime,     "%s",           "%T" },
+	{ datetime,     "󰃭 %s",         "%m-%d 周%a" },
+	{ datetime,     " %s",         "%H:%M" },
 	// { netspeed_tx,   "%s",           "wlp0s20f3" },
 	{ run_command,  "\uf028 %s",    "vol" },
 	{ home_alert, "^b#cc241d^^c#ffffff^ %s ^d^", "wlan0|Future5G|Close Tailscale at home" },
