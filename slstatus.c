@@ -51,7 +51,7 @@ main(int argc, char *argv[])
 {
 	struct sigaction act;
 	struct timespec start, current, diff, intspec, wait;
-	size_t i, len;
+	size_t i, len, shown;
 	int sflag, ret;
 	char status[MAXLEN];
 	const char *res;
@@ -96,14 +96,13 @@ main(int argc, char *argv[])
 			die("clock_gettime:");
 
 		status[0] = '\0';
-		for (i = len = 0; i < LEN(args); i++) {
-			if (!(res = args[i].func(args[i].args)))
-				res = unknown_str;
-			if (res[0] == '\0')
+		for (i = len = shown = 0; i < LEN(args); i++) {
+			res = args[i].func(args[i].args);
+			if (!res || res[0] == '\0')
 				continue;
 
 			char fmt[100];
-			char *color = colors[i % 2];
+			const char *color = colors[shown % LEN(colors)];
 			snprintf(fmt, sizeof(fmt), "^b%s^ %s ", color, args[i].fmt);
 
 			if ((ret = esnprintf(status + len, sizeof(status) - len,
@@ -111,6 +110,7 @@ main(int argc, char *argv[])
 				break;
 
 			len += ret;
+			shown++;
 		}
 
 		if (sflag) {

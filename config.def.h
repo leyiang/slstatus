@@ -50,6 +50,8 @@ static const char unknown_str[] = "n/a";
  * swap_perc           swap usage in percent           NULL
  * swap_total          total swap size in GB           NULL
  * swap_used           used swap in GB                 NULL
+ * home_alert         show a home-only alert          interface|home essid
+ *                                                     [|message]
  * temp                temperature in degree celsius   sensor file
  *                                                     (/sys/class/thermal/...)
  *                                                     NULL on OpenBSD
@@ -66,4 +68,5 @@ static const char unknown_str[] = "n/a";
 static const struct arg args[] = {
 	/* function format          argument */
 	{ datetime, "%s",           "%F %T" },
+	/* { home_alert, "^b#cc241d^^c#fbf1c7^ %s ^d^", "wlan0|HomeWiFi|Close Tailscale at home" }, */
 };

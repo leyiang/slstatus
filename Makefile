@@ -23,6 +23,7 @@ COM =\
 	components/ram\
 	components/run_command\
 	components/swap\
+	components/home_alert\
 	components/temperature\
 	components/uptime\
 	components/user\

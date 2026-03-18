@@ -50,6 +50,8 @@ static const char unknown_str[] = "n/a";
  * swap_perc           swap usage in percent           NULL
  * swap_total          total swap size in GB           NULL
  * swap_used           used swap in GB                 NULL
+ * home_alert         show a home-only alert          interface|home essid
+ *                                                     [|message]
  * temp                temperature in degree celsius   sensor file
  *                                                     (/sys/class/thermal/...)
  *                                                     NULL on OpenBSD
@@ -70,6 +72,7 @@ static const struct arg args[] = {
 	{ datetime,     "%s",           "%T" },
 	// { netspeed_tx,   "%s",           "wlp0s20f3" },
 	{ run_command,  "\uf028 %s",    "vol" },
+	{ home_alert, "^b#cc241d^^c#ffffff^ %s ^d^", "wlan0|Future5G|Close Tailscale at home" },
 	{ cpu_perc_if_above,     "^b#cc241d^^c#ffffff^CPU: %s%% ^d^",    "40" },
 	{ ram_used_only_if_above, "^b#cc241d^^c#ffffff^%s ^d^",   "40" },
 	// { battery_state, "%s", "BAT0" },

@@ -68,6 +68,9 @@ const char *swap_perc(const char *unused);
 const char *swap_total(const char *unused);
 const char *swap_used(const char *unused);
 
+/* home alert */
+const char *home_alert(const char *arg);
+
 /* temperature */
 const char *temp(const char *);
 
