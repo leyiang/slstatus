@@ -11,6 +11,7 @@ const char *cat(const char *path);
 /* cpu */
 const char *cpu_freq(const char *unused);
 const char *cpu_perc(const char *unused);
+const char *cpu_perc_if_above(const char *min_percent);
 
 /* datetime */
 const char *datetime(const char *fmt);
@@ -55,6 +56,8 @@ const char *ram_free(const char *unused);
 const char *ram_perc(const char *unused);
 const char *ram_total(const char *unused);
 const char *ram_used(const char *unused);
+const char *ram_used_only(const char *unused);
+const char *ram_used_only_if_above(const char *min_percent);
 
 /* run_command */
 const char *run_command(const char *cmd);

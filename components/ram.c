@@ -1,4 +1,5 @@
 /* See LICENSE file for copyright and license details. */
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -80,6 +81,25 @@
 		esnprintf(buf, sizeof(char) * 1024, "%.1fG/%.1fG", usedRam, totalRam);
 
 		return buf;
+	}
+
+	const char *
+	ram_used_only(const char *unused)
+	{
+		uintmax_t total, free, buffers, cached, used;
+
+		if (pscanf("/proc/meminfo",
+		           "MemTotal: %ju kB\n"
+		           "MemFree: %ju kB\n"
+		           "MemAvailable: %ju kB\n"
+		           "Buffers: %ju kB\n"
+		           "Cached: %ju kB\n",
+		           &total, &free, &buffers, &buffers, &cached) != 5)
+			return NULL;
+
+		used = (total - free - buffers - cached);
+		
+		return fmt_human(used * 1024, 1024);
 	}
 
 #elif defined(__OpenBSD__)
@@ -218,4 +238,28 @@
 
 		return fmt_human(active * getpagesize(), 1024);
 	}
-#endif
+	#endif
+
+const char *
+ram_used_only_if_above(const char *min_percent)
+{
+	const char *perc_str;
+	char *endptr;
+	long min, perc;
+
+	perc_str = ram_perc(NULL);
+	if (!perc_str)
+		return "";
+
+	errno = 0;
+	min = strtol(min_percent ? min_percent : "0", &endptr, 10);
+	if (errno || !endptr || *endptr != '\0')
+		return NULL;
+
+	errno = 0;
+	perc = strtol(perc_str, &endptr, 10);
+	if (errno || !endptr || *endptr != '\0')
+		return NULL;
+
+	return perc >= min ? ram_used_only(NULL) : "";
+}

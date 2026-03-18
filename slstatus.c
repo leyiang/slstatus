@@ -1,5 +1,6 @@
 /* See LICENSE file for copyright and license details. */
 #include <errno.h>
+#include <locale.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -73,6 +74,13 @@ main(int argc, char *argv[])
 	if (argc)
 		usage();
 
+	/*
+	 * Force Chinese weekday names for strftime(%a/%A).  If zh_CN locale is not
+	 * installed, fall back to the user's environment locale settings.
+	 */
+	if (!setlocale(LC_TIME, "zh_CN.utf8"))
+		setlocale(LC_TIME, "");
+
 	memset(&act, 0, sizeof(act));
 	act.sa_handler = terminate;
 	sigaction(SIGINT,  &act, NULL);
@@ -91,6 +99,8 @@ main(int argc, char *argv[])
 		for (i = len = 0; i < LEN(args); i++) {
 			if (!(res = args[i].func(args[i].args)))
 				res = unknown_str;
+			if (res[0] == '\0')
+				continue;
 
 			char fmt[100];
 			char *color = colors[i % 2];

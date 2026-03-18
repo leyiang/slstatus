@@ -1,6 +1,8 @@
 /* See LICENSE file for copyright and license details. */
+#include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "../slstatus.h"
@@ -154,4 +156,28 @@
 		                (b[CP_USER] + b[CP_NICE] + b[CP_SYS] +
 		                 b[CP_INTR])) / sum);
 	}
-#endif
+	#endif
+
+const char *
+cpu_perc_if_above(const char *min_percent)
+{
+	const char *cpu;
+	char *endptr;
+	long min, perc;
+
+	cpu = cpu_perc(NULL);
+	if (!cpu)
+		return "";
+
+	errno = 0;
+	min = strtol(min_percent ? min_percent : "0", &endptr, 10);
+	if (errno || !endptr || *endptr != '\0')
+		return NULL;
+
+	errno = 0;
+	perc = strtol(cpu, &endptr, 10);
+	if (errno || !endptr || *endptr != '\0')
+		return NULL;
+
+	return perc >= min ? cpu : "";
+}
