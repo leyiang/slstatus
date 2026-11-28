@@ -1,3 +1,4 @@
 *.o
 .vscode/
 slstatus
+scripts/alerts/logs
