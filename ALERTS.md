@@ -16,10 +16,13 @@
 | 3 | 进程 CPU | `ps` 排出的最高 CPU 进程达到 90%，连续 3 次检查 | `scripts/alerts/cpu.sh` |
 | 4 | 粉红噪声与音量 | `vol --status` 显示静音或 0%，且存在 `anoisesrc=color=pink` 进程 | `scripts/alerts/pink_volume.sh` |
 | 5 | 在家运行开发服务 | `wlan0` 连接 `Future5G`，且前端 tmux 窗口、后端、Langfuse 或 Grafana 的本地 Compose 容器至少有一项仍在运行 | `scripts/alerts/home_dev.sh` |
+| 6 | QEMU 虚拟机 | 存在 `qemu-system-*`、`qemu-kvm`、`qemu` 或 `kvm` 进程时，显示“有 QEMU 虚拟机运行中” | `scripts/alerts/qemu.sh` |
 
 在家开启 Tailscale 的检查定义在 `scripts/alerts/tailscale.sh`，但 `alerts.sh` 中的调用目前被注释，因此不会触发。另有 `components/home_alert.c`，目前也没有在 `config.h` 的 `args[]` 中启用。
 
-开发服务检查使用 `start_backend_dev.sh` 创建的 `yili-mobile-dev:frontend` tmux 窗口，以及运行中容器的 Compose 配置文件标签。Langfuse、Grafana 的附属容器也算作对应服务；只要有一项运行，就显示当前运行的服务名称。它排在其他脚本告警之后，因此前面的检查触发时，本轮不会显示这条提醒。
+开发服务检查使用 `start_backend_dev.sh` 创建的 `yili-mobile-dev:frontend` tmux 窗口，以及运行中容器的 Compose 配置文件标签。Langfuse、Grafana 的附属容器也算作对应服务；只要有一项运行，就显示当前运行的服务名称。它排在温度、CPU 和粉红噪声告警之后，因此前面的检查触发时，本轮不会显示这条提醒。
+
+QEMU 检查不受 Wi-Fi 或 libvirt 连接影响，按进程名检测系统虚拟机，不匹配 `qemu-img`、`qemu-nbd` 等辅助工具或命令行中包含 QEMU 的其他进程。所有匹配进程退出后，提醒在后续轮次消失；排在它前面的告警命中时，本轮优先显示前面的告警。
 
 ## 独立的 CPU 和内存提示
 

@@ -8,6 +8,7 @@ ALERTS_DIR="$(dirname "$0")/alerts"
 . "$ALERTS_DIR/pink_volume.sh"
 . "$ALERTS_DIR/tailscale.sh"
 . "$ALERTS_DIR/home_dev.sh"
+. "$ALERTS_DIR/qemu.sh"
 
 main() {
 	check_temp_alert 55 60 75 3    # <warm°C> <hot°C> <crit°C> <sustained_sec>
@@ -16,6 +17,7 @@ main() {
 	# check_home_tailscale_alert
 	check_pink_volume_alert
 	check_home_dev_alert
+	check_qemu_alert
 	return 0
 }
 
